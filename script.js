@@ -134,4 +134,25 @@ if (carousel) {
     toggleButton.textContent = "Play slides";
   }
   startTimer();
+
+  const practiceRotator = carousel.querySelector("[data-practice-rotator]");
+  if (practiceRotator) {
+    const phrases = [
+      "UK Taxation",
+      "Hong Kong & International Tax",
+      "Tax Disputes & Litigation",
+      "VAT & Indirect Tax",
+      "Trusts, Estates & Property"
+    ];
+    let practiceIndex = 0;
+    practiceRotator.textContent = phrases[0];
+    window.setInterval(() => {
+      practiceRotator.classList.add("is-changing");
+      window.setTimeout(() => {
+        practiceIndex = (practiceIndex + 1) % phrases.length;
+        practiceRotator.textContent = phrases[practiceIndex];
+        practiceRotator.classList.remove("is-changing");
+      }, 350);
+    }, 4500);
+  }
 }

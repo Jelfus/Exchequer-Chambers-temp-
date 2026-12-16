@@ -25,7 +25,7 @@ button, input { font: inherit; }
 .utility-phone { font-weight: 700; }
 .site-header { min-height: 82px; padding: 13px 6.25%; background: var(--white); display: flex; align-items: center; justify-content: space-between; gap: 36px; position: relative; z-index: 4; border-bottom: 1px solid #eceeed; }
 .brand { display: flex; align-items: center; line-height: 1; min-width: 180px; }
-.brand-image { display: block; width: 240px; max-width: 100%; height: auto; }
+.brand-image { display: block; width: 270px; max-width: 100%; height: auto; }
 .primary-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); font-size: 14px; font-weight: 700; letter-spacing: .025em; }
 .primary-nav > a:not(.nav-call) { padding: 12px 0; border-bottom: 2px solid transparent; }
 .primary-nav > a:not(.nav-call):hover, .primary-nav > a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
@@ -60,6 +60,8 @@ button, input { font: inherit; }
 .slide-art:before, .slide-art:after { content: ""; position: absolute; width: 340px; height: 340px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; }
 .slide-art:after { width: 235px; height: 235px; }
 .slide-art span { position: relative; z-index: 1; font-size: clamp(100px, 17vw, 210px); font-weight: 700; letter-spacing: -.12em; }
+.practice-rotator { display: block; min-height: 1.2em; color: var(--accent); transition: opacity 350ms ease, transform 350ms ease; }
+.practice-rotator.is-changing { opacity: 0; transform: translateY(5px); }
 .carousel-controls { position: absolute; left: 10%; right: 10%; bottom: 25px; display: flex; align-items: center; gap: 9px; z-index: 2; }
 .carousel-controls button { border: 0; cursor: pointer; }
 .carousel-arrow { width: 34px; height: 34px; display: grid; place-items: center; background: transparent; color: var(--ink); font-size: 18px; }
