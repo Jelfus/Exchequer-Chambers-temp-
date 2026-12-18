@@ -146,7 +146,8 @@ if (carousel) {
     ];
     let practiceIndex = 0;
     practiceRotator.textContent = phrases[0];
-    window.setInterval(() => {
+    let practiceTimer = window.setInterval(() => {
+      if (paused || document.hidden) return;
       practiceRotator.classList.add("is-changing");
       window.setTimeout(() => {
         practiceIndex = (practiceIndex + 1) % phrases.length;
@@ -154,5 +155,18 @@ if (carousel) {
         practiceRotator.classList.remove("is-changing");
       }, 350);
     }, 4500);
+
+    toggleButton?.addEventListener("click", () => {
+      window.clearInterval(practiceTimer);
+      practiceTimer = window.setInterval(() => {
+        if (paused || document.hidden) return;
+        practiceRotator.classList.add("is-changing");
+        window.setTimeout(() => {
+          practiceIndex = (practiceIndex + 1) % phrases.length;
+          practiceRotator.textContent = phrases[practiceIndex];
+          practiceRotator.classList.remove("is-changing");
+        }, 350);
+      }, 4500);
+    });
   }
 }
